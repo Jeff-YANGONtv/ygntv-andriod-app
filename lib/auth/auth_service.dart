@@ -974,6 +974,31 @@ class AuthService {
     return TvProfileData.fromJson(_mapFrom(root));
   }
 
+  Future<Map<String, dynamic>> inspectTvQrLogin({
+    required String requestId,
+    required String challenge,
+  }) async {
+    final response = await _post('/tv/auth/qr/inspect', {
+      'request_id': requestId,
+      'challenge': challenge,
+    }, authenticated: true);
+    final root = _decodeMap(response.body);
+    _checkResponse(response, root);
+    return _mapFrom(root);
+  }
+
+  Future<void> approveTvQrLogin({
+    required String requestId,
+    required String challenge,
+  }) async {
+    final response = await _post('/tv/auth/qr/approve', {
+      'request_id': requestId,
+      'challenge': challenge,
+    }, authenticated: true);
+    final root = _decodeMap(response.body);
+    _checkResponse(response, root);
+  }
+
   Future<List<TvPremiumPlan>> getPremiumPlans() async {
     final response = await _get('/tv/premium-plans');
     final root = _decodeMap(response.body);

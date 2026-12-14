@@ -9,6 +9,7 @@ import 'follow_us_screen.dart';
 import 'notifications_screen.dart';
 import 'subscription_screen.dart';
 import 'support_chat_screen.dart';
+import 'tv_qr_scanner_screen.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({
@@ -170,6 +171,12 @@ class _AccountScreenState extends State<AccountScreen> {
           ),
         ),
         const SizedBox(height: 7),
+        _ActionTile(
+          icon: Icons.qr_code_scanner_rounded,
+          title: 'Sign in to your TV',
+          subtitle: 'Scan and approve the sign-in code shown on your TV.',
+          onTap: () => _open(TvQrScannerScreen(service: widget.service)),
+        ),
         _ActionTile(
           icon: Icons.video_library_outlined,
           title: 'My Library',
