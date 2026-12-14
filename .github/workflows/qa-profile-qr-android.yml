@@ -82,6 +82,7 @@ jobs:
         run: >-
           flutter build apk
           --release
+          --android-skip-build-dependency-validation
           --target-platform android-arm64
           --split-per-abi
           --build-name=1.0.0

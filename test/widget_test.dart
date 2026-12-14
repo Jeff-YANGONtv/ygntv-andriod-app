@@ -586,7 +586,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(FloatingActionButton), findsNothing);
 
-      final helpEntry = find.text('Help & Support').first;
+      final helpEntry = find.text('Help & Support');
       await tester.scrollUntilVisible(
         helpEntry,
         250,
